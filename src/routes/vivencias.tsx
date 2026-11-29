@@ -50,7 +50,9 @@ function VivenciaCard({ item, index, onOpen }: { item: ExperienceItem; index: nu
           const next = (current + 1) % item.images.length;
           setOutgoingImageIndex(current);
           setCrossfadeStarted(false);
-          window.requestAnimationFrame(() => setCrossfadeStarted(true));
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => setCrossfadeStarted(true));
+          });
           return next;
         });
       }, 5000);
