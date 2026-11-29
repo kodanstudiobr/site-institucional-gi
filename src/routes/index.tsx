@@ -194,6 +194,7 @@ type ExperienceItem = (typeof vivencias)[number];
 function ExperienceCard({ item, index }: { item: ExperienceItem; index: number }) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [previousImageIndex, setPreviousImageIndex] = useState<number | null>(null);
+  const [incomingImageReady, setIncomingImageReady] = useState<number | null>(0);
   const cardRef = useRef<HTMLDivElement>(null);
   const activeImageIndexRef = useRef(0);
   const cardImages = item.images.length > 0 ? item.images : [item.image];
@@ -247,8 +248,14 @@ function ExperienceCard({ item, index }: { item: ExperienceItem; index: number }
       setPreviousImageIndex(activeImageIndexRef.current);
       activeImageIndexRef.current = next;
       setActiveImageIndex(next);
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          setIncomingImageReady(next);
+        });
+      });
       window.setTimeout(() => {
         setPreviousImageIndex(null);
+        setIncomingImageReady(null);
         isTransitioning = false;
       }, 1800);
     };
@@ -291,7 +298,7 @@ function ExperienceCard({ item, index }: { item: ExperienceItem; index: number }
         {Array.from(new Set([previousImageIndex, activeImageIndex].filter((value): value is number => value !== null))).map((slideIndex) => (
           <img
             key={cardImages[slideIndex]}
-            className={`experience-card__slide ${activeImageIndex === slideIndex ? "is-active" : ""} ${imageFocusClass}`}
+            className={`experience-card__slide ${activeImageIndex === slideIndex && incomingImageReady === slideIndex ? "is-active" : ""} ${imageFocusClass}`}
             src={cardImages[slideIndex]}
             alt={`${item.title}: registro de atividade escolar no Instituto Educacional G.I.`}
             loading="lazy"
@@ -410,12 +417,12 @@ function Index() {
       <div className="hero-slides">
         {heroSlides.map((slide, index) => (
           <picture key={slide.desktop} className={`hero-slide ${activeHeroSlide === index ? "is-active" : ""}`}>
-            {index === activeHeroSlide && <source media="(max-width: 767px)" srcSet={slide.mobile} />}
+            <source media="(max-width: 767px)" srcSet={slide.mobile} />
             <img
-              src={index === activeHeroSlide ? slide.desktop : undefined}
+              src={slide.desktop}
               alt={slide.alt}
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchPriority={index === activeHeroSlide ? "high" : "auto"}
+              loading="eager"
+              fetchPriority={index === 0 ? "high" : "auto"}
               decoding="async"
             />
           </picture>
