@@ -880,18 +880,18 @@ html {
 }
 
 [data-scroll-reveal] {
-  /* O conteúdo permanece visível mesmo se o IntersectionObserver falhar no mobile. */
-  opacity:1;
+  /* Mantém o conteúdo sempre opaco: apenas o deslocamento vertical é animado.
+     Isso evita o piscar causado por alterações de opacidade durante a rolagem. */
+  opacity:1!important;
   transform:none;
-  will-change:opacity,transform;
 }
 .site-main [data-scroll-reveal].is-visible {
-  animation:giScrollReveal 680ms cubic-bezier(.22,1,.36,1) both!important;
+  animation:giScrollReveal 560ms cubic-bezier(.22,1,.36,1) both!important;
   animation-delay:var(--reveal-delay,0ms)!important;
 }
 @keyframes giScrollReveal {
-  from { opacity:0; transform:translate3d(0,22px,0); }
-  to { opacity:1; transform:translate3d(0,0,0); }
+  from { transform:translate3d(0,14px,0); }
+  to { transform:translate3d(0,0,0); }
 }
 
 @media (prefers-reduced-motion:reduce) {
