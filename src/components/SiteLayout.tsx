@@ -22,7 +22,6 @@ export function SiteLayout({ children, transparentHeader = false }: { children: 
   const [preloaderLeaving, setPreloaderLeaving] = useState(false);
   const [gigiVisible, setGigiVisible] = useState(false);
   const [preloaderCopyVisible, setPreloaderCopyVisible] = useState(false);
-  const gigiVideoRef = useRef<HTMLVideoElement | null>(null);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const whatsappUrl = `https://wa.me/${institutionalConfig.whatsapp}?text=${encodeURIComponent("Olá, gostaria de conhecer mais sobre a escola e fazer parte da família G.I.! 😊")}`;
 
@@ -37,8 +36,8 @@ export function SiteLayout({ children, transparentHeader = false }: { children: 
   useEffect(() => {
     if (!preloaderVisible) return;
     let active = true;
-    let copyFallbackTimer: number | undefined;
-    let finishFallbackTimer: number | undefined;
+    let copyTimer: number | undefined;
+    let finishTimer: number | undefined;
     let leaveTimer: number | undefined;
     let hasFinished = false;
 
@@ -46,54 +45,27 @@ export function SiteLayout({ children, transparentHeader = false }: { children: 
     setPreloaderCopyVisible(false);
     setPreloaderLeaving(false);
 
-    const video = gigiVideoRef.current;
-    const revealCopy = () => {
-      if (active) setPreloaderCopyVisible(true);
-    };
     const finishPreloader = () => {
       if (!active || hasFinished) return;
       hasFinished = true;
-      if (finishFallbackTimer !== undefined) window.clearTimeout(finishFallbackTimer);
       document.documentElement.classList.remove("gi-first-visit");
       setPreloaderLeaving(true);
       leaveTimer = window.setTimeout(() => {
-        if (!active) return;
-        setPreloaderVisible(false);
+        if (active) setPreloaderVisible(false);
       }, 700);
     };
-    const syncVideoProgress = () => {
-      if (video && video.currentTime >= 1.55) revealCopy();
-    };
 
-    if (video) {
-      video.addEventListener("timeupdate", syncVideoProgress);
-      video.addEventListener("ended", finishPreloader);
-      video.currentTime = 0;
-      // O Safari pode levar mais tempo para iniciar a decodificação do WebM.
-      // A cópia tem um fallback, mas o encerramento acompanha o evento ended.
-      copyFallbackTimer = window.setTimeout(revealCopy, 2600);
-      finishFallbackTimer = window.setTimeout(finishPreloader, 8500);
-      void video.play().catch(() => {
-        revealCopy();
-        // Se o navegador bloquear ou não suportar a reprodução, não deixa
-        // a tela de carregamento presa indefinidamente.
-        finishFallbackTimer = window.setTimeout(finishPreloader, 5200);
-      });
-    } else {
-      revealCopy();
-      finishFallbackTimer = window.setTimeout(finishPreloader, 5200);
-    }
+    // A mascote é uma imagem estática; não depende de codec, autoplay ou alpha de vídeo.
+    copyTimer = window.setTimeout(() => {
+      if (active) setPreloaderCopyVisible(true);
+    }, 1200);
+    finishTimer = window.setTimeout(finishPreloader, 5200);
 
     return () => {
       active = false;
-      if (copyFallbackTimer !== undefined) window.clearTimeout(copyFallbackTimer);
-      if (finishFallbackTimer !== undefined) window.clearTimeout(finishFallbackTimer);
+      if (copyTimer !== undefined) window.clearTimeout(copyTimer);
+      if (finishTimer !== undefined) window.clearTimeout(finishTimer);
       if (leaveTimer !== undefined) window.clearTimeout(leaveTimer);
-      if (video) {
-        video.removeEventListener("timeupdate", syncVideoProgress);
-        video.removeEventListener("ended", finishPreloader);
-        video.pause();
-      }
     };
   }, [preloaderVisible]);
   useEffect(() => {
@@ -216,14 +188,12 @@ export function SiteLayout({ children, transparentHeader = false }: { children: 
             <div className="gi-preloader__track gi-preloader__foreground"><span /></div>
           </div>
           <div className="gi-preloader__mascot-stage" aria-hidden="true">
-            <video
-              ref={gigiVideoRef}
+            <img
               className="gi-preloader__mascot is-active"
-              src="/imagens/IMG_4068-transparente.webm"
-              muted
-              playsInline
-              preload="auto"
-              aria-label="Animação da mascote Gigi"
+              src="/imagens/gigi-acenando.webp"
+              alt=""
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
         </div>
