@@ -880,18 +880,17 @@ html {
 }
 
 [data-scroll-reveal] {
-  /* Mantém o conteúdo sempre opaco: apenas o deslocamento vertical é animado.
-     Isso evita o piscar causado por alterações de opacidade durante a rolagem. */
-  opacity:1!important;
-  transform:none;
+  /* Estado inicial controlado: o item só aparece quando entra na área observada. */
+  opacity:0;
+  transform:translate3d(0,16px,0);
 }
 .site-main [data-scroll-reveal].is-visible {
-  animation:giScrollReveal 560ms cubic-bezier(.22,1,.36,1) both!important;
+  animation:giScrollReveal 700ms cubic-bezier(.22,1,.36,1) both!important;
   animation-delay:var(--reveal-delay,0ms)!important;
 }
 @keyframes giScrollReveal {
-  from { transform:translate3d(0,14px,0); }
-  to { transform:translate3d(0,0,0); }
+  from { opacity:0; transform:translate3d(0,16px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
 }
 
 @media (prefers-reduced-motion:reduce) {
