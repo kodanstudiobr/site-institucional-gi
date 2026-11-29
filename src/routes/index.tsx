@@ -230,8 +230,14 @@ function ExperienceCard({ item, index }: { item: ExperienceItem; index: number }
           });
         }
       } catch {
-        // Não inicia a transição com uma imagem que ainda não foi carregada.
-        if (!preload.complete || preload.naturalWidth === 0) {
+        // Se decode() falhar antes do carregamento terminar, aguarda o arquivo.
+        if (!preload.complete) {
+          await new Promise<void>((resolve) => {
+            preload.onload = () => resolve();
+            preload.onerror = () => resolve();
+          });
+        }
+        if (preload.naturalWidth === 0) {
           isTransitioning = false;
           return;
         }
