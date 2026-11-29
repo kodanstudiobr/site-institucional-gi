@@ -230,8 +230,11 @@ function ExperienceCard({ item, index }: { item: ExperienceItem; index: number }
           });
         }
       } catch {
-        // Mesmo se decode() não estiver disponível, a camada já está no DOM
-        // e o navegador poderá concluir a exibição pela imagem em cache.
+        // Não inicia a transição com uma imagem que ainda não foi carregada.
+        if (!preload.complete || preload.naturalWidth === 0) {
+          isTransitioning = false;
+          return;
+        }
       }
 
       if (!isMounted) return;
@@ -304,11 +307,47 @@ function Index() {
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const heroTimer = window.setInterval(() => {
-      setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
-    }, 3000);
-    return () => window.clearInterval(heroTimer);
-  }, []);
+
+    let cancelled = false;
+    let timerId: number | undefined;
+    let isChanging = false;
+
+    const preloadImage = async (src: string) => {
+      const image = new Image();
+      image.decoding = "async";
+      image.src = src;
+      try {
+        if (typeof image.decode === "function") {
+          await image.decode();
+        } else if (!image.complete) {
+          await new Promise<void>((resolve, reject) => {
+            image.onload = () => resolve();
+            image.onerror = () => reject(new Error("Não foi possível carregar a imagem da Hero."));
+          });
+        }
+        return image.naturalWidth > 0;
+      } catch {
+        return image.complete && image.naturalWidth > 0;
+      }
+    };
+
+    const advanceHero = async () => {
+      if (isChanging || cancelled) return;
+      isChanging = true;
+      const next = (activeHeroSlide + 1) % heroSlides.length;
+      const slide = heroSlides[next];
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+      const loaded = await preloadImage(isMobile ? slide.mobile : slide.desktop);
+      if (!cancelled && loaded) setActiveHeroSlide(next);
+      isChanging = false;
+    };
+
+    timerId = window.setInterval(() => { void advanceHero(); }, 3000);
+    return () => {
+      cancelled = true;
+      if (timerId !== undefined) window.clearInterval(timerId);
+    };
+  }, [activeHeroSlide]);
   const carouselRef = useRef<HTMLDivElement>(null);
   const [activeExperience, setActiveExperience] = useState(0);
   const segmentCarouselRef = useRef<HTMLDivElement>(null);
