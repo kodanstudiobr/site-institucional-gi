@@ -452,14 +452,18 @@ function Index() {
       <div className="section-wrap school-video-section__inner">
         <div className="school-video-frame">
           <div className="school-video-frame__media">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/S88sam33QJE?rel=0"
+            <video
+              controls
+              playsInline
+              preload="metadata"
               title="Vídeo de apresentação do Instituto Educacional G.I."
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
+            >
+              <source
+                src="https://4cfw9asdgwbe9gkd.public.blob.vercel-storage.com/video-apresenta%C3%A7%C3%A3o.webm"
+                type="video/webm"
+              />
+              Seu navegador não suporta a reprodução deste vídeo.
+            </video>
           </div>
         </div>
       </div>
