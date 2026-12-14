@@ -450,11 +450,7 @@ function Index() {
       <div className="school-video-section__glow school-video-section__glow--one" aria-hidden="true" />
       <div className="school-video-section__glow school-video-section__glow--two" aria-hidden="true" />
       <div className="section-wrap school-video-section__inner">
-        <div className="school-video-section__intro">
-          <h2 id="school-video-title">Uma escola para <span>viver, aprender e crescer.</span></h2>
-        </div>
         <div className="school-video-frame">
-          <div className="school-video-frame__topline"><span>INSTITUTO EDUCACIONAL G.I.</span><span className="school-video-frame__dot" aria-hidden="true" /></div>
           <div className="school-video-frame__media">
             <iframe
               src="https://www.youtube-nocookie.com/embed/S88sam33QJE?rel=0"
@@ -465,7 +461,6 @@ function Index() {
               allowFullScreen
             />
           </div>
-          <div className="school-video-frame__caption"><span>EDUCAÇÃO QUE ACOLHE E TRANSFORMA</span><span>JOÃO PESSOA · PB</span></div>
         </div>
       </div>
     </section>
