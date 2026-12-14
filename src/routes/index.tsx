@@ -451,9 +451,7 @@ function Index() {
       <div className="school-video-section__glow school-video-section__glow--two" aria-hidden="true" />
       <div className="section-wrap school-video-section__inner">
         <div className="school-video-section__intro">
-          <span className="school-video-section__eyebrow"><span /> CONHEÇA O INSTITUTO G.I.</span>
           <h2 id="school-video-title">Uma escola para <span>viver, aprender e crescer.</span></h2>
-          <p>Mais do que apresentar nossos espaços, queremos compartilhar um pouco da nossa essência, das experiências e do cuidado que fazem parte de cada etapa da jornada escolar.</p>
         </div>
         <div className="school-video-frame">
           <div className="school-video-frame__topline"><span>INSTITUTO EDUCACIONAL G.I.</span><span className="school-video-frame__dot" aria-hidden="true" /></div>
