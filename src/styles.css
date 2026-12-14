@@ -6709,7 +6709,7 @@ section.history-scroll-section .history-scroll-heading {
 .school-video-section__inner {
   position: relative;
   display: grid;
-  gap: 0;
+  gap: 2.25rem;
   align-items: center;
 }
 .school-video-section__intro {
@@ -6802,26 +6802,25 @@ section.history-scroll-section .history-scroll-heading {
 
 .school-video-play-button {
   position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: 50%;
+  z-index: 3;
+  inset: 0;
   display: grid;
   place-items: center;
   width: 82px;
   height: 82px;
+  margin: auto;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: #fff12c;
   box-shadow: 0 8px 32px rgba(0, 0, 0, .32), 0 0 0 10px rgba(255, 241, 44, .2);
-  transform: translate(-50%, -50%);
   cursor: pointer;
   transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
 }
 
 .school-video-play-button:hover {
   background: #fff75c;
-  transform: translate(-50%, -50%) scale(1.08);
+  transform: scale(1.08);
   box-shadow: 0 10px 38px rgba(0, 0, 0, .38), 0 0 0 14px rgba(255, 241, 44, .2);
 }
 
@@ -6845,7 +6844,7 @@ section.history-scroll-section .history-scroll-heading {
 }
 @media (max-width: 640px) {
   .school-video-section { padding: 4.25rem 0; }
-  .school-video-section__inner { gap: 0; }
+  .school-video-section__inner { gap: 1.6rem; }
   .school-video-section__intro h2 { font-size: clamp(1.9rem, 8vw, 2.45rem); }
   .school-video-section__intro p { line-height: 1.7; }
   .school-video-frame { padding: .45rem; border-radius: 1rem; }
