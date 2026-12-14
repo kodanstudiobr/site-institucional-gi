@@ -6659,3 +6659,158 @@ section.history-scroll-section .history-scroll-heading {
     transition: none !important;
   }
 }
+
+
+/* Apresentação institucional em vídeo: fundo profundo com luzes suaves da identidade G.I. */
+.school-video-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(4.5rem, 8vw, 7rem) 0;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 12% 12%, rgba(0, 205, 187, .16), transparent 34%),
+    radial-gradient(ellipse at 88% 88%, rgba(255, 241, 44, .11), transparent 30%),
+    linear-gradient(135deg, #061b42 0%, #012969 48%, #031a3d 100%);
+}
+.school-video-section::before,
+.school-video-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 50%;
+}
+.school-video-section::before {
+  width: min(70vw, 780px);
+  aspect-ratio: 1;
+  top: -48%;
+  right: -17%;
+}
+.school-video-section::after {
+  width: min(54vw, 600px);
+  aspect-ratio: 1;
+  bottom: -56%;
+  left: -14%;
+}
+.school-video-section__glow {
+  position: absolute;
+  z-index: -1;
+  width: 19rem;
+  height: 19rem;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .2;
+  pointer-events: none;
+}
+.school-video-section__glow--one { top: 8%; left: -8rem; background: #00cdbb; }
+.school-video-section__glow--two { right: -8rem; bottom: 2%; background: #fff12c; opacity: .13; }
+.school-video-section__inner {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+.school-video-section__intro {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+.school-video-section__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  color: #fff12c;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+.school-video-section__eyebrow > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff12c;
+  box-shadow: 0 0 18px rgba(255,241,44,.75);
+}
+.school-video-section__intro h2 {
+  margin-top: 1.1rem;
+  font-family: Poppins, sans-serif;
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  color: #fff;
+}
+.school-video-section__intro h2 span { color: #fff12c; }
+.school-video-section__intro p {
+  max-width: 650px;
+  margin: 1.1rem auto 0;
+  color: rgba(255,255,255,.76);
+  font-size: clamp(.95rem, 1.4vw, 1.08rem);
+  line-height: 1.85;
+}
+.school-video-frame {
+  width: min(100%, 1000px);
+  margin: 0 auto;
+  padding: .75rem;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 1.35rem;
+  background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.045));
+  box-shadow: 0 28px 85px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.14);
+  backdrop-filter: blur(12px);
+}
+.school-video-frame__topline,
+.school-video-frame__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .45rem .55rem .75rem;
+  color: rgba(255,255,255,.72);
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.school-video-frame__dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #fff12c;
+  box-shadow: 0 0 12px rgba(255,241,44,.7);
+}
+.school-video-frame__media {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: .8rem;
+  background: #000;
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+.school-video-frame__media iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.school-video-frame__caption {
+  padding: .8rem .55rem .25rem;
+  font-size: .58rem;
+  letter-spacing: .12em;
+}
+@media (max-width: 640px) {
+  .school-video-section { padding: 4.25rem 0; }
+  .school-video-section__inner { gap: 1.8rem; }
+  .school-video-section__intro h2 { font-size: clamp(1.9rem, 8vw, 2.45rem); }
+  .school-video-section__intro p { line-height: 1.7; }
+  .school-video-frame { padding: .45rem; border-radius: 1rem; }
+  .school-video-frame__topline { padding: .35rem .35rem .55rem; font-size: .52rem; }
+  .school-video-frame__caption { padding: .65rem .35rem .2rem; font-size: .48rem; }
+  .school-video-frame__media { border-radius: .65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .school-video-section__glow { filter: none; }
+}
