@@ -6799,6 +6799,45 @@ section.history-scroll-section .history-scroll-heading {
   object-fit: contain;
   background: #000;
 }
+
+.school-video-play-button {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff12c;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .32), 0 0 0 10px rgba(255, 241, 44, .2);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.school-video-play-button:hover {
+  background: #fff75c;
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 10px 38px rgba(0, 0, 0, .38), 0 0 0 14px rgba(255, 241, 44, .2);
+}
+
+.school-video-play-button span {
+  width: 0;
+  height: 0;
+  margin-left: 6px;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+  border-left: 21px solid #012969;
+}
+
+.school-video-play-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
 .school-video-frame__caption {
   padding: .8rem .55rem .25rem;
   font-size: .58rem;
@@ -6813,6 +6852,13 @@ section.history-scroll-section .history-scroll-heading {
   .school-video-frame__topline { padding: .35rem .35rem .55rem; font-size: .52rem; }
   .school-video-frame__caption { padding: .65rem .35rem .2rem; font-size: .48rem; }
   .school-video-frame__media { border-radius: .65rem; }
+  .school-video-play-button { width: 66px; height: 66px; }
+  .school-video-play-button span {
+    margin-left: 5px;
+    border-top-width: 11px;
+    border-bottom-width: 11px;
+    border-left-width: 17px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .school-video-section__glow { filter: none; }
