@@ -318,6 +318,8 @@ function ExperienceCard({ item, index }: { item: ExperienceItem; index: number }
 
 function Index() {
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+  const [isPresentationVideoPlaying, setIsPresentationVideoPlaying] = useState(false);
+  const presentationVideoRef = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -450,13 +452,20 @@ function Index() {
       <div className="school-video-section__glow school-video-section__glow--one" aria-hidden="true" />
       <div className="school-video-section__glow school-video-section__glow--two" aria-hidden="true" />
       <div className="section-wrap school-video-section__inner">
+        <div className="school-video-section__intro">
+          <h2 id="school-video-title">Uma escola para <span>viver, aprender e crescer.</span></h2>
+        </div>
         <div className="school-video-frame">
           <div className="school-video-frame__media">
             <video
+              ref={presentationVideoRef}
               controls
               playsInline
               preload="metadata"
               title="Vídeo de apresentação do Instituto Educacional G.I."
+              onPlay={() => setIsPresentationVideoPlaying(true)}
+              onPause={() => setIsPresentationVideoPlaying(false)}
+              onEnded={() => setIsPresentationVideoPlaying(false)}
             >
               <source
                 src="https://4cfw9asdgwbe9gkd.public.blob.vercel-storage.com/video-apresenta%C3%A7%C3%A3o.webm"
@@ -464,6 +473,16 @@ function Index() {
               />
               Seu navegador não suporta a reprodução deste vídeo.
             </video>
+            {!isPresentationVideoPlaying && (
+              <button
+                className="school-video-play-button"
+                type="button"
+                aria-label="Reproduzir vídeo de apresentação do Instituto Educacional G.I."
+                onClick={() => { void presentationVideoRef.current?.play(); }}
+              >
+                <span aria-hidden="true" />
+              </button>
+            )}
           </div>
         </div>
       </div>
